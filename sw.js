@@ -5,8 +5,9 @@
 // was cache-first with no revalidation, so a future app.js-only change
 // pushed to GitHub Pages would never reach phones that had already added
 // the app to their Home Screen.
-// Pole/locate records live in IndexedDB + localStorage and are untouched.
-const CACHE = 'field-design-pro-v1';
+// Pole/span/anchor records live in IndexedDB + localStorage and are
+// untouched. Cache name bumped for the Existing Pole / New Pole start menu (2026-12-18).
+const CACHE = 'field-design-pro-v3-existing-new';
 const SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

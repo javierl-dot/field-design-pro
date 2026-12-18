@@ -28,9 +28,36 @@ button:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:not-a
 .mapwrap{position:relative;height:420px;border:3px solid #111;border-radius:14px;overflow:hidden;background:#e8e4d8}
 .mapwrap img.tile{position:absolute;width:256px;height:256px}
 .pin{position:absolute;transform:translate(-50%,-100%);background:#ffd400;border:2px solid #111;border-radius:999px;padding:2px 8px;font-weight:900;font-size:14px;white-space:nowrap;z-index:3}
-.pin.check{background:#c40000;color:#fff}.pin.locate{background:#37c978}
+.pin.check{background:#c40000;color:#fff}
 .attrib{position:absolute;right:4px;bottom:4px;background:rgba(255,255,255,.9);font-size:11px;padding:2px 6px;border-radius:6px;z-index:4}
 ol.pinlist{font-size:17px}ol.pinlist li{margin:6px 0}
 .notice{background:#fff3b0;border:2px solid #111;border-radius:12px;padding:12px;font-weight:600}
 .hidden{display:none!important}
 @media (prefers-color-scheme:dark){body{background:#191919;color:#f5f5f5}.card,.pole-card{background:#242424;color:#f5f5f5;border-color:#f5f5f5;box-shadow:none}input,select,textarea{background:#111;color:#fff;border-color:#f5f5f5}.muted{color:#ccc}.notice{color:#111}}
+/* Field Design Pro v1: dispositions, spans, anchors.
+   Javier's rule everywhere — existing green, removal red, new blue. */
+.disp-row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.disp-btn{flex:1 1 140px;min-height:68px;font-size:19px;display:flex;align-items:center;justify-content:center;gap:9px;background:#fff}
+.disp-dot{width:20px;height:20px;border-radius:50%;border:3px solid #111;flex:none}
+.disp-dot.disp-Existing{background:#00a651}.disp-dot.disp-Removal{background:#e00000}.disp-dot.disp-New{background:#0066ff}
+.disp-btn[data-disposition="Existing"][aria-pressed="true"]{background:#00a651;color:#fff}
+.disp-btn[data-disposition="Removal"][aria-pressed="true"]{background:#e00000;color:#fff}
+.disp-btn[data-disposition="New"][aria-pressed="true"]{background:#0066ff;color:#fff}
+.disp-btn[aria-pressed="true"] .disp-dot{border-color:#fff}
+.badge.disp-Existing{background:#00a651;color:#fff}
+.badge.disp-Removal{background:#e00000;color:#fff}
+.badge.disp-New{background:#0066ff;color:#fff}
+.legend span{display:inline-block;margin-right:14px;font-weight:800}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #111;vertical-align:-2px;margin-right:5px}
+.mapwrap svg{position:absolute;left:0;top:0;z-index:2}
+.polepin{position:absolute;transform:translate(-10px,-50%);z-index:3;display:flex;align-items:center;gap:3px}
+.polepin .dot{width:20px;height:20px;border-radius:50%;border:3px solid #111;box-shadow:0 0 0 2px #fff;flex:none}
+.polepin .lab,.spanlab{background:rgba(255,255,255,.92);border:2px solid #111;border-radius:999px;padding:1px 7px;font-weight:900;font-size:13px;white-space:nowrap;color:#111}
+.polepin.check .lab{background:#c40000;color:#fff}
+.spanlab{position:absolute;transform:translate(-50%,-50%);z-index:3}
+@media (prefers-color-scheme:dark){.disp-btn{background:#242424;color:#f5f5f5}}
+/* New Pole location picker: drag moves the map, a tap places the pole. */
+.mapwrap.pick{touch-action:none;cursor:crosshair;margin:10px 0}
+.mapwrap.pick .polepin{pointer-events:none}
+.polepin.pickpin .dot{width:28px;height:28px}
+.polepin.pickpin .lab{background:#0066ff;color:#fff}
